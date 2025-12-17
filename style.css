@@ -1,0 +1,211 @@
+/* Discord Invisible Name Generator - Custom Styles */
+:root {
+    --discord-bg: #2c2f33;
+    --discord-card: #23272a;
+    --discord-darker: #202225;
+    --discord-blurple: #5865F2;
+    --discord-blurple-hover: #4752c4;
+}
+
+/* Override Tailwind default colors */
+.bg-gray-dark {
+    background-color: var(--discord-bg);
+}
+
+.bg-card {
+    background-color: var(--discord-card);
+}
+
+.bg-darker {
+    background-color: var(--discord-darker);
+}
+
+.bg-discord-blurple {
+    background-color: var(--discord-blurple);
+}
+
+.bg-discord-blurple:hover {
+    background-color: var(--discord-blurple-hover);
+}
+
+/* Font family */
+body {
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+/* Smooth transitions */
+* {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Button hover effects */
+button {
+    transform: translateY(0);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 14px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--discord-darker);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--discord-blurple);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--discord-blurple-hover);
+}
+
+/* Details/Summary styling for FAQ */
+details {
+    overflow: hidden;
+}
+
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+details summary::before {
+    content: '▶';
+    display: inline-block;
+    margin-right: 0.5rem;
+    transition: transform 0.2s;
+}
+
+details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+/* Animation classes */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Loading animation */
+body:not(.loaded) {
+    opacity: 0;
+}
+
+body.loaded {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+        line-height: 1.2;
+    }
+
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .bg-card {
+        padding: 1.5rem;
+    }
+
+    button {
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* Tablet adjustments */
+@media (max-width: 1024px) {
+    .grid {
+        gap: 1.5rem;
+    }
+}
+
+/* Focus states for accessibility */
+button:focus,
+summary:focus {
+    outline: 2px solid var(--discord-blurple);
+    outline-offset: 2px;
+}
+
+/* Copy feedback animation */
+@keyframes checkmark {
+    0% {
+        transform: scale(0);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Ensure invisible character maintains cursor pointer */
+code {
+    user-select: all;
+    cursor: text;
+}
+
+/* Add subtle gradient overlay */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1), transparent);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Ensure main content is above overlay */
+main {
+    position: relative;
+    z-index: 1;
+}
+
+/* Card hover effects */
+.bg-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bg-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Remove user selection for buttons */
+button {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
